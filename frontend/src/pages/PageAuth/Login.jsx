@@ -6,6 +6,8 @@ import { Link, useNavigate } from "react-router";
 import { AuthContext } from "../../utils/context/AuthContext";
 
 import { FIELD_SIGN } from "../../utils/consts/ConfigForm";
+import { DEMO_USER } from "../../utils/consts/Demo";
+import DemoNotice from "../../components/demo/DemoNotice";
 import Styles from "./Auth.module.css";
 
 const Login = () => {
@@ -51,6 +53,16 @@ const Login = () => {
   return (
     <div className={Styles.container}>
       <h1>connexion</h1>
+
+      <DemoNotice>
+        <p>Pour tester l'espace membre, utilisez le compte lecteur :</p>
+        <p>
+          <strong>Email :</strong> {DEMO_USER.email}
+        </p>
+        <p>
+          <strong>Mot de passe :</strong> {DEMO_USER.password}
+        </p>
+      </DemoNotice>
 
       <form onSubmit={handleSubmit} className={Styles.formContainer}>
         {FIELD_SIGN.map((field) => {

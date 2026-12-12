@@ -21,7 +21,7 @@
     "mongoose": "^9.2.4",
     "mongoose-unique-validator": "^6.1.1",
     "node-cron": "^4.2.1",
-    "nodemailer": "^8.0.10"
+    "nodemailer": "^10.6.6"
   },
   "devDependencies": {
     "nodemon": "^3.1.10"

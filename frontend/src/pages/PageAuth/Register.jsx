@@ -2,6 +2,7 @@ import React, { useContext, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { AuthContext } from "../../utils/context/AuthContext";
 import { FIELD_REGISTER } from "../../utils/consts/ConfigForm";
+import DemoNotice from "../../components/demo/DemoNotice";
 import Styles from "../PageAuth/Auth.module.css";
 
 const Register = () => {
@@ -54,6 +55,14 @@ const Register = () => {
   return (
     <div className={Styles.container}>
       <h1>FORMULAIRE D'INSCRIPTION</h1>
+
+      <DemoNotice>
+        <p>
+          Les e-mails ne sont pas envoyés dans cette démo : un nouveau compte ne
+          peut donc pas être activé. Pour tester l'espace membre,{" "}
+          <Link to="/sign">connectez-vous avec le compte lecteur</Link>.
+        </p>
+      </DemoNotice>
 
       <form onSubmit={handleSubmit} className={Styles.formContainer}>
         {FIELD_REGISTER.map((field) => {
@@ -196,8 +205,9 @@ const Register = () => {
             <h2 style={{ color: "purple" }}>Succès</h2>
             <hr />
             <p>
-              Votre profil a bien été enregistré ! Un lien de confirmation vient
-              de vous être envoyé par mail !
+              Votre profil a bien été enregistré ! Les e-mails n'étant pas
+              envoyés dans cette démo, utilisez le compte lecteur affiché sur la
+              page de connexion.
             </p>
             <button className={Styles.btnClosePopup} onClick={handleClose}>
               Fermer

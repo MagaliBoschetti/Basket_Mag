@@ -86,6 +86,66 @@
     border-radius: 4px;
 }
 
+/* PROFIL : INFORMATIONS ET COMMENTAIRES */
+.profilInfo,
+.commentsSection {
+    background-color: white;
+    max-width: 700px;
+    margin: 0 auto 30px;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    text-align: left;
+}
+
+.profilInfo p {
+    margin: 0;
+    padding: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+.profilInfo p:not(:last-child) {
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.commentsSection {
+    overflow-x: auto; /* Le tableau défile sur mobile au lieu de dépasser */
+}
+
+/* GROUPES DE BOUTONS */
+.buttonGroup,
+.buttonGroupWithMargin {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    width: 100%;
+}
+
+.buttonGroupWithMargin {
+    margin-top: 20px;
+}
+
+/* MESSAGE DE CONFIRMATION OU D'ERREUR */
+.popupNotification {
+    max-width: 700px;
+    margin: 0 auto 20px;
+    padding: 12px 20px;
+    background-color: #f3e6f3;
+    color: #08060d;
+    border-left: 5px solid purple;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+/* CONTENEUR DE LA CASE NEWSLETTER */
+.checkboxContainer {
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
+    margin: 10px 0;
+}
+
 /* BUTTON LINKS POP-UP */
 .buttonForm {
     background-color: purple;

@@ -8,6 +8,7 @@
 const mongoose = require("mongoose");
 const bcrypt = require("bcrypt");
 const ENV = require("../config/env");
+const { DEMO_USER_EMAIL } = require("../config/demo");
 
 const Franchise = require("../models/franchise.model");
 const Article = require("../models/article.model");
@@ -83,7 +84,7 @@ const run = async () => {
       name: "Lecteur",
       firstName: "Demo",
       pseudo: "fan_de_basket",
-      email: "lecteur@basket-mag.demo",
+      email: DEMO_USER_EMAIL,
       role: "user",
       isVerified: true,
       password: await bcrypt.hash(ENV.DEMO_USER_PASSWORD, 10),

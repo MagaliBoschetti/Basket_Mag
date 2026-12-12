@@ -72,7 +72,7 @@ const UpdateGlossary = () => {
 
   return (
     <div className={Styles.container}>
-      <h1 className={Styles.titlePage}>Modifier le terme</h1>
+      <h1>Modifier le terme</h1>
       
       <form onSubmit={handleSubmit} className={Styles.formContainer}>
         {FIELD_GLOSSARY.map((field) => (

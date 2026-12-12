@@ -4,6 +4,7 @@ const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const crypto = require("crypto");
 const ENV = require("../config/env");
+const { DEMO_USER_EMAIL } = require("../config/demo");
 const { default: mongoose } = require("mongoose");
 const { sendMail } = require("../services/mailer");
 const { log } = require("console");
@@ -21,6 +22,12 @@ const pickFields = (body, fields) =>
 
 // Refuse les objets à la place du texte attendu (injection d'opérateurs MongoDB comme $ne)
 const isText = (value) => typeof value === "string" && value !== "";
+
+// Compte lecteur partagé de la démo : seul l'admin peut le modifier
+const isLockedDemoUser = (user, auth) =>
+  user.email === DEMO_USER_EMAIL && auth.role !== "admin";
+const DEMO_LOCKED_MESSAGE =
+  "Ce compte de démonstration est partagé : son profil ne peut pas être modifié. 🔒";
 
 // Cette fonction est une fonction asynchrone nommée 'register'
 const register = async (req, res, next) => {
@@ -251,6 +258,12 @@ const updatePasswordFromProfil = async (req, res) => {
         .json("Le mot de passe doit contenir au moins 12 caractères.");
     }
 
+    const user = await ModelUsers.findById(userId);
+    if (!user) return res.status(404).json("User not found !");
+    if (isLockedDemoUser(user, req.auth)) {
+      return res.status(403).json(DEMO_LOCKED_MESSAGE);
+    }
+
     // On hash le nouveau mot de passe
     const hashedPassword = await bcrypt.hash(newPassword, 10);
 
@@ -415,6 +428,10 @@ const updateUser = async (req, res, next) => {
     // Blocage pour être sur que le user modifie bien son prore profil
     if (req.auth.role !== "admin" && req.auth.id !== req.params.id) {
       return res.status(403).json("Accès non autorisé !");
+    }
+
+    if (isLockedDemoUser(user, req.auth)) {
+      return res.status(403).json(DEMO_LOCKED_MESSAGE);
     }
 
     // Le rôle et les statuts ne sont modifiables que par l'admin.

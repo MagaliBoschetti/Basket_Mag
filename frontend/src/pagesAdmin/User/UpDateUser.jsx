@@ -60,7 +60,7 @@ const UpdateUser = () => {
   const handleSubmit = async (event) => {
     event.preventDefault();
     try {
-    const { password, ...userWithoutPassword } = user;
+    const { password: _password, ...userWithoutPassword } = user;
 
     await axios.put(`${URL.UPDATE_USER}/${id}`, userWithoutPassword, {
       headers: {

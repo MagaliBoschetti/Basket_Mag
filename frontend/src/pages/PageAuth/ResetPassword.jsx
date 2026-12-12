@@ -95,7 +95,7 @@ const ResetPassword = () => {
             <input
               className={Styles.inputForm}
               id="confirm-password"
-              type={showPassword ? "text" : "password"}
+              type={showConfirmPassword ? "text" : "password"}
               placeholder="Confirmez votre nouveau mot de passe"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
@@ -111,7 +111,7 @@ const ResetPassword = () => {
                   : "Afficher la confirmation du mot de passe"
               }
             >
-              {showPassword ? "👁️" : "🙈"}
+              {showConfirmPassword ? "👁️" : "🙈"}
             </button>
           </div>
         </div>

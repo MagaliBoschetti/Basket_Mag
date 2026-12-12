@@ -95,7 +95,7 @@ const Home = () => {
                     />
                   </div>
 
-                  <div className={Styles.block_card_text_block}>
+                  <div className={Styles.block_card_text}>
                     <h5 className="fw-bold text-uppercase">{article.title}</h5>
                     <p className="text-muted small mb-2">
                       <span className="visually-hidden">Publié le </span>

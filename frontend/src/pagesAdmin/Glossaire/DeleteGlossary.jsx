@@ -49,7 +49,7 @@ const DeleteGlossary = () => {
 
   return (
     <div className={Styles.container} style={{ maxWidth: "600px", margin: "0 auto", textAlign: "center" }}>
-      <h1 className={Styles.titlePage} style={{ color: "red" }}>Confirmer la suppression</h1>
+      <h1 style={{ color: "red" }}>Confirmer la suppression</h1>
       <hr />
       
       {error ? (

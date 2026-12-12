@@ -9,31 +9,32 @@
   display: block;
 }
 
-.table-nba {
+.tableNba {
   border: 2px solid black !important;
   border-collapse: collapse !important;
   width: 100%; /* Assure que le tableau ne dépasse pas sur mobile */
 }
 
-.table-nba thead {
+/* Les couleurs sont posées sur les cellules, car Bootstrap leur donne déjà un fond blanc */
+.tableNba thead th {
   background-color: #d9b5f4 !important;
   text-align: center;
 }
 
-.table-nba th, 
-.table-nba td {
+.tableNba th, 
+.tableNba td {
   text-align: center;
   border: 1px solid black !important;
   padding: 10px;
 }
 
-.table-nba tbody tr:nth-of-type(even) {
+.tableNba tbody tr:nth-of-type(even) > * {
   background-color: #e1cbf2 !important;
 }
 
 /* Mobile-first : Largeur de colonne fixe uniquement sur écrans larges */
 @media (min-width: 768px) {
-  .table-nba th {
+  .tableNba th {
     width: 33%; /* Applique 33% de largeur sur tablettes et ordinateurs */
   }
 }

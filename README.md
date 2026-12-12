@@ -5,7 +5,7 @@ Blog full-stack consacré au basket NBA : articles, fiches des 30 franchises, gl
 > **Projet de soutenance du titre professionnel Développeur Web et Web Mobile (DWWM, 2026)**, réalisé par **Magali Boschetti**.
 > Cette version est une **démo publique** : les logos, maillots et photos d'origine ont été remplacés par des visuels créés pour l'occasion, et tous les textes ont été réécrits, afin de respecter les droits d'auteur.
 
-🔗 **Démo en ligne** : _à venir_
+🔗 **Démo en ligne** : [basket-mag.vercel.app](https://basket-mag.vercel.app) (le premier chargement peut prendre environ une minute, le temps que l'API gratuite se réveille)
 
 ## Fonctionnalités
 
@@ -54,12 +54,14 @@ npm run dev               # site sur http://localhost:5173
 
 ### Comptes de démo
 
-`npm run seed` crée deux comptes, avec les mots de passe définis dans le `.env` (`DEMO_ADMIN_PASSWORD`, `DEMO_USER_PASSWORD`) :
+Pour tester l'espace membre sur la démo en ligne, utilisez le compte lecteur. Son profil est protégé contre les modifications, et les e-mails ne sont pas envoyés dans cette version.
 
-| Rôle | E-mail |
-| --- | --- |
-| Administrateur | `admin@basket-mag.demo` |
-| Lecteur | `lecteur@basket-mag.demo` |
+| Rôle | E-mail | Mot de passe |
+| --- | --- | --- |
+| Lecteur | `lecteur@basket-mag.demo` | `Lecteur-Demo-2026` |
+| Administrateur | `admin@basket-mag.demo` | privé |
+
+En local, `npm run seed` crée ces deux comptes avec les mots de passe définis dans le `.env` (`DEMO_ADMIN_PASSWORD`, `DEMO_USER_PASSWORD`).
 
 ## Structure du projet
 

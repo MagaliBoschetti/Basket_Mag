@@ -48,7 +48,7 @@ const PostGlossary = () => {
 
   return (
     <div className={Styles.container}>
-      <h1 className={Styles.titlePage}>Ajouter un terme au glossaire</h1>
+      <h1>Ajouter un terme au glossaire</h1>
       <form className={Styles.formContainer} onSubmit={handleSubmit}>
         {FIELD_GLOSSARY.map((field) => (
           <div key={field.id} className={Styles.formGroupRow}>

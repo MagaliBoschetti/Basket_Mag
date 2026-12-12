@@ -1,0 +1,29 @@
+.notice {
+    max-width: 700px;
+    margin: 0 auto 20px;
+    padding: 15px 20px;
+    background-color: #f3e6f3;
+    color: #08060d;
+    border-left: 5px solid purple;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.notice p {
+    margin: 0 0 6px;
+    overflow-wrap: anywhere;
+}
+
+.notice p:last-child {
+    margin-bottom: 0;
+}
+
+.notice .title {
+    font-weight: bold;
+    color: purple;
+}
+
+.notice a {
+    color: purple;
+    font-weight: 500;
+}

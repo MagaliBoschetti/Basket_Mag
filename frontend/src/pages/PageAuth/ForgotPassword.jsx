@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router";
 import axios from "axios";
+import DemoNotice from "../../components/demo/DemoNotice";
 import Styles from "./Auth.module.css";
 import { BASE_URL } from "../../utils/consts/Urls";
 
@@ -23,7 +24,7 @@ const ForgotPassword = () => {
 
       // Message de succès si l'email existe et que l'envoi Mailtrap réussit
       setMessage(
-        "Un e-mail de réinitialisation vous a été envoyé ! 📩",
+        "Demande enregistrée. Dans cette démo, l'e-mail n'est pas envoyé.",
       );
       setEmail("");
     } catch (err) {
@@ -38,6 +39,13 @@ const ForgotPassword = () => {
   return (
     <div className={Styles.container}>
       <h1>Mot de passe oublié</h1>
+
+      <DemoNotice>
+        <p>
+          Les e-mails ne sont pas envoyés dans cette démo. Pour tester l'espace
+          membre, <Link to="/sign">connectez-vous avec le compte lecteur</Link>.
+        </p>
+      </DemoNotice>
       <p
         style={{
           maxWidth: "400px",

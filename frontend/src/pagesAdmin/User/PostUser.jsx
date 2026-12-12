@@ -58,6 +58,8 @@ const PostUser = () => {
     } catch (error) {
       console.log(error.message);
       alert("Erreur lors de la création de l'utilisateur");
+    } finally {
+      // Réactive le bouton, que la création ait réussi ou non
       setLoading(false);
     }
   };
