@@ -7,6 +7,26 @@ Blog full-stack consacré au basket NBA : articles, fiches des 30 franchises, gl
 
 🔗 **Démo en ligne** : [basket-mag.vercel.app](https://basket-mag.vercel.app) (le premier chargement peut prendre environ une minute, le temps que l'API gratuite se réveille)
 
+## Aperçu
+
+![Page d'accueil avec les derniers articles et les logos des franchises](docs/captures/accueil.png)
+
+| Article | Franchises |
+| --- | --- |
+| ![Page d'un article sur le pick-and-roll](docs/captures/article.png) | ![Les 30 franchises classées par conférence](docs/captures/franchises.png) |
+
+**Back-office administrateur** (accès privé sur la démo en ligne)
+
+| Tableau de bord | Gestion des articles |
+| --- | --- |
+| ![Tableau de bord avec les statistiques du site](docs/captures/dashboard.png) | ![Liste des articles avec les boutons voir, modifier et supprimer](docs/captures/gestion-articles.png) |
+
+![Formulaire de modification d'un article rédigé en Markdown](docs/captures/modifier-article.png)
+
+**Version mobile**
+
+<img src="docs/captures/mobile.png" alt="Page d'accueil sur mobile" width="300">
+
 ## Fonctionnalités
 
 **Côté visiteur**
@@ -67,6 +87,7 @@ En local, `npm run seed` crée ces deux comptes avec les mots de passe définis 
 
 ```
 basket-mag/
+├── docs/captures/     # captures d'écran du README
 ├── backend/
 │   ├── config/        # variables d'environnement, connexion MongoDB
 │   ├── controllers/   # logique métier
