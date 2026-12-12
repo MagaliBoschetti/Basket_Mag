@@ -1,0 +1,163 @@
+/* BASE : MOBILE FIRST */
+.container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+.emailSection {
+    background-color: #f9f9f9;
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 2rem;
+    border: 1px solid #eee;
+}
+
+.emailLink {
+    color: purple;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.emailLink:hover {
+    text-decoration: underline;
+}
+
+/* ACCESSIBILITE A11Y : Focus visuel sur le lien d'email */
+.emailLink:focus-visible {
+    outline: 3px solid purple;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+.divider {
+    border: 0;
+    border-top: 2px solid #eee;
+    margin: 2rem 0;
+}
+
+/* FORMULAIRE & INPUTS */
+.formContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.formGroupRow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.formGroupRow label {
+    font-weight: bold;
+    text-align: left;
+    width: 100%;
+    margin-bottom: 5px;
+}
+
+.inputForm {
+    background-color: white;
+    color: #08060d;
+    border: 2px solid black;
+    margin-bottom: 15px;
+    width: 100%;
+    height: 40px;
+    border-radius: 15px;
+    box-sizing: border-box;
+    padding: 0 15px;
+}
+
+/* ACCESSIBILITE A11Y : Focus sur l'input de texte */
+.inputForm:focus-visible, .textareaForm:focus-visible {
+    outline: 3px solid purple;
+    outline-offset: 2px;
+}
+
+.textareaForm {
+    background-color: white;
+    color: #08060d;
+    border: 2px solid black;
+    margin-bottom: 15px;
+    width: 100%;
+    height: 120px;
+    border-radius: 15px;
+    box-sizing: border-box;
+    padding: 10px 15px;
+    font-family: inherit;
+    resize: vertical;
+}
+
+/* BOUTONS */
+.buttonForm {
+    background-color: purple;
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    font-size: 1rem;
+    font-weight: bold;
+    width: 100%; /* Mobile-First : bouton pleine largeur */
+}
+
+.buttonForm:hover {
+    opacity: 0.9;
+}
+
+/* ACCESSIBILITE A11Y : Focus visuel sur le bouton d'envoi */
+.buttonForm:focus-visible, .btnClosePopup:focus-visible {
+    outline: 3px solid #08060d;
+    outline-offset: 2px;
+}
+
+/* POP-UP */
+.popupOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.popupContent {
+    background-color: white;
+    padding: 25px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.btnClosePopup {
+    background-color: purple;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 20px;
+    cursor: pointer;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* MEDIA QUERIES (DESKTOP) */
+@media (min-width: 768px) {
+    .buttonForm {
+        width: auto; /* Reprend sa taille de contenu sur desktop */
+        min-width: 200px;
+    }
+}

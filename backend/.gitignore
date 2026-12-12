@@ -1,0 +1,42 @@
+
+# Dépendances Node.js
+# =====================
+node_modules/
+
+# =====================
+# Variables d'environnement
+# =====================
+.env
+.env.local
+.env.development
+.env.production
+
+# =====================
+# Logs
+# =====================
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# =====================
+# Cache & build
+# =====================
+dist/
+build/
+.cache/
+
+# =====================
+# OS / éditeur
+# =====================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# =====================
+# Tests / couverture
+# =====================
+coverage/
+!.env.example

@@ -1,0 +1,120 @@
+/* STYLES DE BASE & MOBILE */
+
+.franchise-title {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-weight: bold;
+    padding: 0;
+}
+
+.conference-title-west {
+    color: #1d428a;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.conference-title-east {
+    color: #c8102e;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+/* Grille des logos : 3 colonnes par défaut sur smartphone */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    justify-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.team-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    text-align: center;
+    margin: 10px;
+}
+
+/* Structure de l'élément cliquable */
+.team-link {
+    border-radius: 12px;
+    padding: 6px;
+    outline: none; /* Désactive l'outline d'origine du navigateur */
+    transition: transform 0.2s ease-in-out;
+}
+
+/* Effet au survol à la souris ET au focus clavier (touche TAB) */
+.team-link:hover,
+.team-link:focus-visible {
+    transform: scale(1.05);
+}
+
+/* ACCESSIBILITÉ : Indicateur visuel obligatoire pour la navigation clavier */
+.team-link:focus-visible {
+    outline: 3px solid purple; /* Contour violet pour correspondre aux pages d'actualités */
+    outline-offset: 4px;       /* Donne de l'espace entre le logo et le contour */
+}
+
+.team-logo {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+    margin-bottom: 12px;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* Effet d'ombre dynamique sur l'image */
+.img-hover-shadow {
+    transition: box-shadow 0.3s ease-in-out, transform 0.3s ease-in-out;
+    border-radius: 10px;
+}
+
+.img-hover-shadow:hover {
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175) !important;
+    transform: translateY(-5px);
+}
+
+.team-name {
+    font-size: 0.55rem;
+    font-weight: bold;
+    color: #333;
+    min-height: 3.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Séparateur Mobile : Ligne horizontale par défaut */
+.divider {
+    border-top: 2px solid #dee2e6;
+    width: 80%;
+    margin: 2rem auto;
+}
+
+
+/* ÉCRANS MOYENS (Tablettes & Écrans >= 768px) */
+@media (min-width: 768px) {
+    /* Le séparateur passe d'une ligne horizontale à une ligne verticale entre les conférences */
+    .divider {
+        display: block;
+        border-top: none;
+        border-left: 2px solid #333;
+        height: 100%;
+        width: 2px;
+        margin: 0 50px;
+    }
+}
+
+
+/* GRANDS ÉCRANS (Ordinateurs & Écrans >= 1280px) */
+@media (min-width: 1280px) {
+    /* Passage à 5 colonnes pour les logos lorsque l'espace est suffisant */
+    .team-grid {
+        grid-template-columns: repeat(5, 1fr);
+        max-width: 550px;
+    }
+}

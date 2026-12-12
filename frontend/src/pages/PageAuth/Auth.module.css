@@ -1,0 +1,289 @@
+/* BASE : MOBILE FIRST */
+.container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.labelForm {
+    font-weight: bold;
+}
+
+.formContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    width: 100%; /* Mobile : Prend toute la largeur par défaut */
+}
+
+.formGroupRow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.formGroupRow label {
+    font-weight: bold;
+    text-align: left;
+    width: 100%;
+}
+
+.inputForm {
+    background-color: white;
+    color: #08060d;
+    border: 2px solid black;
+    margin: 15px 0;
+    padding: 10px 15px;
+    width: 100%;
+    border-radius: 15px;
+    box-sizing: border-box;
+}
+
+/* ACCESSIBILITE : Focus pour les inputs */
+.inputForm:focus-visible {
+    outline: 3px solid purple;
+    outline-offset: 2px;
+}
+
+/* CONTENEUR ET BOUTON POUR AFFICHER/MASQUER LE MOT DE PASSE */
+.passwordInputWrapper {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+/* On ajoute un padding à droite pour que le texte du mot de passe ne passe pas sous l'émoji */
+.passwordInputWrapper .inputForm {
+    width: 100%;
+    padding-right: 45px; 
+    margin: 15px 0;
+}
+
+.togglePasswordBtn {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.togglePasswordBtn:focus-visible {
+    outline: 2px solid purple;
+    border-radius: 4px;
+}
+
+/* BUTTON LINKS POP-UP */
+.buttonForm {
+    background-color: purple;
+    color: white;
+    padding: 12px 35px;
+    border: none;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    width: auto;
+    min-width: 180px;
+}
+
+.buttonForm:hover {
+    background-color: #5c005c;
+}
+
+.buttonForm:focus-visible {
+    outline: 3px solid #08060d;
+    outline-offset: 2px;
+}
+
+.buttonFormSecondary {
+    background-color: #595959; 
+    color: white;
+}
+
+.buttonFormSecondary:hover {
+    background-color: #404040;
+}
+
+.actionLink {
+    color: purple;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.actionLink:hover {
+    text-decoration: underline;
+}
+
+.actionLink:focus-visible, .actionsContainer a:focus-visible {
+    outline: 2px solid purple;
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.actionsContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* POP-UP MODAL */
+.popupOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.popupContent {
+    background-color: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btnClosePopup {
+    background-color: purple;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 15px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.btnClosePopup:focus-visible {
+    outline: 3px solid #08060d;
+    outline-offset: 2px;
+}
+
+/* STYLE UNIQUE POUR LA CHECKBOX PERSONNALISÉE */
+.customCheckbox {
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    padding-left: 35px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    font-size: 1rem;
+    user-select: none;
+    text-align: left;
+}
+
+.customCheckbox input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.checkmark {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    height: 20px;
+    width: 20px;
+    background-color: white;
+    border: 2px solid black;
+    border-radius: 4px;
+    box-sizing: border-box;
+    transition: background-color 0.2s, border-color 0.2s;
+    flex-shrink: 0;
+}
+
+.customCheckbox input[type="checkbox"]:focus-visible ~ .checkmark {
+    outline: 3px solid purple;
+    outline-offset: 2px;
+}
+
+.customCheckbox input[type="checkbox"]:checked ~ .checkmark {
+    background-color: purple;
+    border-color: purple;
+}
+
+.checkmark::after {
+    content: "";
+    position: absolute;
+    display: none;
+    left: 6px;
+    top: 2px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.customCheckbox input[type="checkbox"]:checked ~ .checkmark::after {
+    display: block;
+}
+
+
+/* DESKTOP : S'applique uniquement à partir de 992px */
+@media (min-width: 992px) {
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding-top: 4rem;
+    }
+
+    .formContainer {
+        width: 100%;
+        max-width: 100%;   
+        margin: 0 auto;
+        padding: 40px 0;   
+        border: none;
+        background-color: transparent;
+    }
+
+    .formGroupRow {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .formGroupRow label {
+        width: 30%;
+        margin-bottom: 0;
+    }
+
+    .formGroupRow > input.inputForm,
+    .passwordInputWrapper {
+        width: 65%;
+    }
+
+    .actionsContainer {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+    }
+}

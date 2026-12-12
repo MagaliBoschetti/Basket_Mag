@@ -1,0 +1,267 @@
+/* BASE & MOBILE (Par défaut) ===== */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: rgb(238, 235, 235);
+  border-bottom: 1px solid #e6e6e6;
+  padding: 8px 0;
+}
+
+.headerContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* LOGO */
+.logo {
+  display: block;
+  width: 70px;
+  height: auto;
+}
+
+/* AUTH LINKS */
+.authWrapper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  margin-right: 10px;
+}
+
+.authLink, .authActive {
+  text-decoration: none;
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 4px 6px;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+  border: 1px solid purple;
+}
+
+.authLink {
+  background-color: purple;
+  color: white;
+}
+
+.authActive {
+  background-color: white;
+  color: purple;
+}
+
+.authLink:hover {
+  transform: scale(1.1);
+}
+
+/* BURGER BUTTON */
+.burgerBtn {
+  position: relative;
+  background: transparent;
+  border: none;
+  padding: 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.burgerBtn::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 20px);
+  width: 36px;
+  height: 9px;
+  background: rgba(0, 0, 0, 0.22);
+  border-radius: 999px;
+  transform: translateX(-50%) scaleX(1);
+  filter: blur(1.2px);
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.burgerIcon {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  will-change: transform;
+  animation: idlePulse 1.6s ease-in-out infinite;
+}
+
+/* Overlay Menu (Mobile/Tablette) */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.98);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+
+.overlayOpen {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.overlayClose {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: transparent;
+  border: none;
+  padding: 12px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.closeIcon {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+
+.overlayContent {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+}
+
+.menuMobile {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: min(520px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-align: center;
+}
+
+.linkMobile {
+  display: block;
+  color: #000;
+  text-decoration: none;
+  font-size: 24px;
+  font-weight: 800;
+  padding: 10px 0;
+}
+
+
+/* TABLETTE (Bootstrap md: 768px) */
+@media (min-width: 768px) {
+  .logo {
+    width: 80px;
+  }
+
+  .headerContainer {
+    gap: 12px;
+  }
+
+  /* Le burger grandit un peu sur tablette */
+  .burgerIcon {
+    width: 60px;
+    height: 60px;
+  }
+
+  .burgerBtn::after {
+    width: 42px;
+    top: calc(50% + 24px);
+  }
+}
+
+/* DESKTOP (Bootstrap lg: 992px) */
+@media (min-width: 992px) {
+  .logo {
+    width: 120px;
+  }
+
+  .headerContainer {
+    gap: 16px;
+  }
+
+  .authWrapper {
+    margin-right: 15px;
+    gap: 12px;
+  }
+
+  .authLink, .authActive {
+    font-size: 0.7rem;
+    padding: 6px 12px;
+  }
+
+  /* MENU DESKTOP */
+  .desktopNav {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .menuDesktop {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .link {
+    color: #000;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 8px 0;
+  }
+
+  .active {
+    color: purple;
+  }
+}
+
+/* ANIMATIONS & ACCESSIBILITÉ */
+
+.burgerAnimating .burgerIcon {
+  animation: bounceEnergetic 720ms cubic-bezier(.22, .9, .3, 1) forwards;
+}
+
+.burgerAnimating::after {
+  animation: shadowEnergetic 720ms cubic-bezier(.22, .9, .3, 1) forwards;
+}
+
+.burgerBtn:active .burgerIcon {
+  transform: scale(0.92);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .burgerIcon, .burgerAnimating .burgerIcon, .burgerAnimating::after {
+    animation: none;
+  }
+}
+
+@keyframes idlePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.09); }
+}
+
+@keyframes bounceEnergetic {
+  0% { transform: translateY(0) rotate(0deg) scaleX(1) scaleY(1); }
+  12% { transform: translateY(2px) rotate(45deg) scaleX(1.20) scaleY(0.80); }
+  30% { transform: translateY(-34px) rotate(170deg) scaleX(0.95) scaleY(1.12); }
+  44% { transform: translateY(2px) rotate(235deg) scaleX(1.18) scaleY(0.82); }
+  62% { transform: translateY(-18px) rotate(320deg) scaleX(0.97) scaleY(1.08); }
+  100% { transform: translateY(0) rotate(360deg) scaleX(1) scaleY(1); }
+}
+
+@keyframes shadowEnergetic {
+  0%, 100% { transform: translateX(-50%) scaleX(1); opacity: 0.65; }
+  12% { transform: translateX(-50%) scaleX(1.28); opacity: 0.78; }
+  30% { transform: translateX(-50%) scaleX(0.70); opacity: 0.32; }
+  44% { transform: translateX(-50%) scaleX(1.22); opacity: 0.72; }
+  62% { transform: translateX(-50%) scaleX(0.80); opacity: 0.40; }
+}

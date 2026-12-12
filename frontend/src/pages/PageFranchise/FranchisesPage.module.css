@@ -1,0 +1,120 @@
+/* MOBIL FIRST */
+
+.jersey-col img {
+    max-height: 260px;
+    width: auto;
+    object-fit: contain;
+}
+
+.logo-center-wrapper {
+    height: 320px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+.prize-text {
+    white-space: pre-line;
+    font-size: 0.75rem;
+    text-align: center;
+}
+
+.conference-text {
+    font-size: 1rem;
+    font-weight: bold;
+    text-align: center;
+    display: block;
+    letter-spacing: 0.5px;
+}
+
+.franchise-title {
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.text-content {
+    text-align: justify;
+    white-space: pre-line;
+}
+
+.customClickableCard {
+    display: block;
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+}
+
+.customClickableCard:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Indicateur visuel obligatoire pour la navigation au clavier (Touche TAB) */
+.customClickableCard:focus-visible {
+    outline: 3px solid purple;
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+/* --- RESPONSIVE DESKTOP (A partir des tablettes/PC) --- */
+@media (min-width: 768px) {
+    .jersey-col img {
+        max-height: 260px;
+    }
+
+    .logo-center-wrapper {
+        height: 320px;
+    }
+
+    .prize-text {
+        font-size: 1.25rem;
+    }
+
+    .conference-text {
+        font-size: 1.4rem;
+        text-align: center;
+    }
+}
+
+/* --- ACTUALITÉS (SIDEBAR) --- */
+.sidebar-title {
+    font-weight: 900;
+    border-bottom: 4px solid #000;
+    letter-spacing: -0.5px;
+}
+
+.news-card {
+    background: #fdfdfd;
+    border: 1px solid #ececec;
+}
+
+.news-text h3 {
+    font-size: 0.95rem;
+    font-weight: bold;
+}
+
+.news-text p {
+    font-size: 0.85rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.news-img-wrapper {
+    flex: 0 0 90px;
+    height: 70px;
+}
+
+.news-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}

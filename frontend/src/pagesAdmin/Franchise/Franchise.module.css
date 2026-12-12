@@ -1,0 +1,186 @@
+.container {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+.formContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.formGroupRow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.formGroupRow label {
+    margin-bottom: 5px;
+    font-weight: bold;
+    text-align: left;
+    width: 80%;
+}
+
+.inputForm {
+    background-color: white;
+    color: #08060d;
+    border: 2px solid black;
+    margin: 5px 0 20px 0;
+    width: 80%;
+    border-radius: 15px;
+    box-sizing: border-box;
+    text-align: left;
+    padding: 10px;
+}
+
+.inputForm[name="franchiseContent"] {
+    height: 300px;
+    vertical-align: top;
+    padding-top: 10px;
+}
+
+.buttonForm {
+    background-color: purple;
+    color: white;
+    padding: 10px 30px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    align-self: center;
+    margin-top: 20px;
+}
+
+.buttonForm:hover {
+    opacity: 0.8;
+}
+
+.linkForm {
+    background-color: purple;
+    color: white;
+    padding: 10px 30px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    align-self: center;
+    margin: 20px 0 15px 0;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.linkForm:hover {
+    opacity: 0.8;
+    text-decoration: none;
+}
+
+/* POP-UP */
+.popupOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.popupContent {
+    background-color: white;
+    padding: 20px;
+    border-radius: 15px;
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.btnClosePopup {
+    background-color: purple;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 15px;
+    font-size: 1rem;
+}
+
+.popupActions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.btnConfirm {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.btnConfirm:hover {
+    background-color: #c82333;
+}
+
+.btnCancel {
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.btnCancel:hover {
+    background-color: #5a6268;
+}
+
+/* --- RESPONSIVE --- */
+
+/* TABLETTE (>768px) */
+@media (min-width: 768px) {
+    .formGroupRow {
+        align-items: flex-start;
+    }
+
+    .formGroupRow label {
+        width: 35%;
+    }
+
+    .inputForm {
+        width: 35%;
+    }
+
+    .popupContent {
+        padding: 30px;
+    }
+}
+
+/* DESKTOP (>992px) */
+@media (min-width: 992px) {
+    .formContainer {
+        align-items: flex-start;
+    }
+
+    .formGroupRow {
+        align-items: flex-start;
+    }
+
+    .inputForm {
+        width: 100%;
+    }
+}

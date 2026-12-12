@@ -1,0 +1,170 @@
+/* ============================================ */
+/* ============ FOOTER (BASE MOBILE) ========== */
+/* ============================================ */
+
+.footer {
+    background-color: #000;
+    color: #fff;
+    padding: 20px 0;
+}
+
+/* STRUCTURE : Grid par défaut pour aligner Logo et Contenu */
+.footerContainer {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: center;
+    column-gap: 15px;
+    width: 100%;
+}
+
+/* ================= LOGO ================= */
+.logoContainer {
+    width: 90px;
+}
+
+.logo {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* ================= CONTENU ================= */
+.content {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+/* ================= LIENS ================= */
+.topLinks ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    flex-wrap: nowrap;
+}
+
+.topLinks li {
+    flex: 1;
+    max-width: 95px;
+    text-align: center;
+}
+
+.topLinks a {
+    display: block;
+    color: #fff;
+    text-decoration: none;
+    font-size: 9.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    line-height: 1.2;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: break-word;
+}
+
+.topLinks a:hover {
+    text-decoration: underline;
+}
+
+/* ================= DIVIDER ================= */
+.divider {
+    width: 100%;
+    height: 1px;
+    margin: 6px 0;
+    background-color: #fff;
+}
+
+/* ================= COPYRIGHT ================= */
+.bottomText {
+    font-size: 10.5px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* ============================================ */
+/* ============ TABLETTE (SM >= 576px) ======== */
+/* ============================================ */
+@media (min-width: 576px) {
+    .logoContainer {
+        width: 100px;
+    }
+    
+    .topLinks a {
+        font-size: 11px;
+    }
+}
+
+/* ============================================ */
+/* ============ TABLETTE (MD >= 768px) ======== */
+/* ============================================ */
+@media (min-width: 768px) {
+    .footerContainer {
+        column-gap: 20px;
+    }
+
+    .logoContainer {
+        width: 115px;
+    }
+
+    .topLinks ul {
+        gap: 14px;
+        max-width: 560px;
+    }
+
+    .topLinks li {
+        max-width: 105px;
+    }
+
+    .topLinks a {
+        font-size: 12px;
+        line-height: 1.15;
+    }
+
+    .divider {
+        max-width: 560px;
+    }
+
+    .bottomText {
+        font-size: 11.5px;
+        text-align: center;
+    }
+}
+
+/* ============================================ */
+/* ============ DESKTOP (LG >= 992px) ========= */
+/* ============================================ */
+@media (min-width: 992px) {
+    .logoContainer {
+        width: 150px;
+    }
+
+    .content {
+        align-items: center;
+    }
+
+    .topLinks ul {
+        max-width: none;
+        gap: 50px;
+    }
+
+    .topLinks li {
+        max-width: none;
+    }
+
+    .topLinks a {
+        font-size: 13px;
+    }
+
+    .divider {
+        max-width: none;
+    }
+
+    .bottomText {
+        font-size: 12px;
+    }
+}

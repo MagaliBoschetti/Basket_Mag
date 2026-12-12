@@ -1,0 +1,14 @@
+.nav-link {
+    color: white !important;
+    transition: color 0.3s ease;
+    padding: 10px 15px;
+}
+
+.nav-link:hover {
+    opacity: 0.8;
+}
+
+.nav-link.active-link {
+    color: purple !important;
+    font-weight: bold;
+}
