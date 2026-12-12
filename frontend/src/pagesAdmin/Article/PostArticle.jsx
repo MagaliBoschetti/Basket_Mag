@@ -59,7 +59,11 @@ const PostArticle = () => {
   const handleSubmit = async (event) => {
     event.preventDefault();
     try {
-      await axios.post(URL.POST_ARTICLE, article);
+      await axios.post(URL.POST_ARTICLE, article, {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("access_token")}`,
+        },
+      });
 
       // RETOUR EN HAUT DE PAGE APRES LA CREATION
       window.scroll(0, 0);

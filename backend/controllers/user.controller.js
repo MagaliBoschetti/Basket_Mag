@@ -8,6 +8,20 @@ const { default: mongoose } = require("mongoose");
 const { sendMail } = require("../services/mailer");
 const { log } = require("console");
 
+// Champs qu'un membre peut remplir lui-même
+const USER_FIELDS = ["name", "firstName", "pseudo", "email", "isSubscribe"];
+// Champs réservés à l'administrateur
+const ADMIN_FIELDS = [...USER_FIELDS, "role", "isVerified", "isActive"];
+
+// Ne garde que les champs autorisés (empêche par exemple de s'attribuer le rôle admin)
+const pickFields = (body, fields) =>
+  Object.fromEntries(
+    fields.filter((key) => body[key] !== undefined).map((key) => [key, body[key]]),
+  );
+
+// Refuse les objets à la place du texte attendu (injection d'opérateurs MongoDB comme $ne)
+const isText = (value) => typeof value === "string" && value !== "";
+
 // Cette fonction est une fonction asynchrone nommée 'register'
 const register = async (req, res, next) => {
   //Génération d'un token unique pour la vérification d'email
@@ -19,7 +33,7 @@ const register = async (req, res, next) => {
     const { email, pseudo, password } = req.body;
 
     // SÉCURISATION, NETTOYAGE ET VALIDATION DE L'EMAIL
-    if (!email) {
+    if (!isText(email)) {
       return res.status(400).json("L'adresse e-mail est obligatoire. ❌");
     }
     const cleanedEmail = email
@@ -44,11 +58,15 @@ const register = async (req, res, next) => {
         );
     }
 
+    if (!isText(pseudo)) {
+      return res.status(400).json("Le pseudo est obligatoire. ❌");
+    }
+
     // VÉRIFICATION SÉCURITÉ DU MOT DE PASSE
     // Regex cherche s'il y a au moins UN caractère qui n'est ni une lettre ni un chiffre
     const specialCharRegex = /[^a-zA-Z0-9]/;
 
-    if (!password || password.length < 12 || !specialCharRegex.test(password)) {
+    if (!isText(password) || password.length < 12 || !specialCharRegex.test(password)) {
       return res
         .status(400)
         .json(
@@ -81,8 +99,9 @@ const register = async (req, res, next) => {
     const hashedPassword = await bcrypt.hash(req.body.password, 10);
     /* Création d'un nouvel utlisateur dans la base de données avec les informations reçues et le mot de passe hashé */
     await ModelUsers.create({
-      /*'...req.body' est une syntaxe de décomposition (spread syntax). Elle permet de créer une copie de toutes les propriétés de 'rq.body' et de les ajouter à l'objet en cours de création. */
-      ...req.body,
+      // Sur la route publique /register, req.auth n'existe pas : seuls les champs d'un membre sont acceptés.
+      // Sur /add (réservée à l'admin), le rôle et les statuts sont aussi pris en compte.
+      ...pickFields(req.body, req.auth?.role === "admin" ? ADMIN_FIELDS : USER_FIELDS),
       password: hashedPassword,
       verificationToken: verificationToken,
     });
@@ -93,7 +112,7 @@ const register = async (req, res, next) => {
       "Vérifier votre email",
       `
       <div style="font-family: sans-serif; text-align: center; padding: 20px;">
-        <h1>Bienvenue sur NBA Mag ! 🏀</h1>
+        <h1>Bienvenue sur Basket Mag ! 🏀</h1>
         <p>Merci pour votre inscription. Activez votre compte en cliquant sur le bouton ci-dessous :</p>
         <a href="${verificationUrl}" style="background-color: purple; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px; display: inline-block; margin-top: 15px;">
           Activer mon compte
@@ -133,6 +152,9 @@ const verifyEmail = async (req, res) => {
 //Fonction pour se connecter
 const sign = async (req, res, next) => {
   try {
+    if (!isText(req.body.email) || !isText(req.body.password)) {
+      return res.status(400).json("Wrong Credential !");
+    }
     //Recherche de l'utilisateur dans la base de données par son mail
     const user = await ModelUsers.findOne({ email: req.body.email });
     // Si l'utilisateur n'est pas trouvé, renvoi une erreur 404
@@ -164,12 +186,8 @@ const sign = async (req, res, next) => {
       { expiresIn: "24h" },
     );
 
-    /* Supprime le mot de passe de l'utilisateur pour des raisons de sécurité. Ce code utilise la destructuration pour extraire la propriété password de user.doc.
-        Toutes les autres propriétés sont regroupées dans un nouvel objet appelé others.
-        C'est une pratique courante lorsque vous voulez exclure certaines propriétés d'un objet. */
-    const { password, ...others } = user._doc;
-
-    return res.status(200).json({ ...others, token });
+    /* toJSON() retire le mot de passe et les tokens internes (voir user.model.js) */
+    return res.status(200).json({ ...user.toJSON(), token });
   } catch (error) {
     return res.status(500).json(error.message);
   }
@@ -177,6 +195,9 @@ const sign = async (req, res, next) => {
 
 const forgotPassword = async (req, res) => {
   try {
+    if (!isText(req.body.email)) {
+      return res.status(400).json("L'adresse e-mail est obligatoire. ❌");
+    }
     const user = await ModelUsers.findOne({ email: req.body.email });
     if (!user) return res.status(404).json("User not found !");
     // Génération du token
@@ -190,12 +211,12 @@ const forgotPassword = async (req, res) => {
     // Envoi email
     await sendMail(
       user.email,
-      "Réinitialisation de votre mot de passe - NBA Mag",
+      "Réinitialisation de votre mot de passe - Basket Mag",
       `
   <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #ddd; border-radius: 10px;">
     <h2 style="color: purple; text-align: center;">Demande de réinitialisation 🏀</h2>
     <p>Bonjour,</p>
-    <p>Vous avez demandé la réinitialisation de votre mot de passe pour votre compte NBA Mag.</p>
+    <p>Vous avez demandé la réinitialisation de votre mot de passe pour votre compte Basket Mag.</p>
     <p>Ce lien est précieux et reste <strong>valide pendant 1 heure</strong>. Cliquez sur le bouton ci-dessous pour choisir un nouveau mot de passe :</p>
     
     <div style="text-align: center; margin: 30px 0;">
@@ -217,9 +238,14 @@ const forgotPassword = async (req, res) => {
 
 const updatePasswordFromProfil = async (req, res) => {
   try {
-    const { userId, newPassword } = req.body;
+    const { newPassword } = req.body;
+    // Un membre ne peut changer que son propre mot de passe ; l'admin peut en cibler un autre
+    const userId =
+      req.auth.role === "admin" && isText(req.body.userId)
+        ? req.body.userId
+        : req.auth.id;
 
-    if (!newPassword || newPassword.length < 12) {
+    if (!isText(newPassword) || newPassword.length < 12) {
       return res
         .status(400)
         .json("Le mot de passe doit contenir au moins 12 caractères.");
@@ -243,8 +269,14 @@ const resetPassword = async (req, res) => {
   try {
     const { token, password } = req.body;
 
+    if (!isText(token)) {
+      return res
+        .status(400)
+        .json("Le lien de réinitialisation est invalide ou a expiré. ❌");
+    }
+
     // Validation de la longueur
-    if (!password || password.length < 12) {
+    if (!isText(password) || password.length < 12) {
       return res
         .status(400)
         .json("Le mot de passe doit contenir au moins 12 caractères.");
@@ -296,6 +328,11 @@ const getAllUsers = async (req, res) => {
 // Cette fonction est une fonction asynchrone nommée 'GetUserById'
 const getUserById = async (req, res) => {
   try {
+    // Un membre ne peut consulter que son propre profil
+    if (req.auth.role !== "admin" && req.auth.id !== req.params.id) {
+      return res.status(403).json("Accès non autorisé !");
+    }
+
     /* Nous essayons de récupérer un utilisateur de notre base de données
     'Model.findById(req.params.id)' cherche un utilisateur avec l'ID fourni dans les paramètres de la requête */
     const user = await ModelUsers.findById(req.params.id);
@@ -380,19 +417,20 @@ const updateUser = async (req, res, next) => {
       return res.status(403).json("Accès non autorisé !");
     }
 
-    // Hash le mot de passe si il est mis à jour
-    const dataToUpdate = { ...req.body };
-    if (req.body.password) {
-      dataToUpdate.password = await bcrypt.hash(req.body.password, 10);
-    }
+    // Le rôle et les statuts ne sont modifiables que par l'admin.
+    // Le mot de passe se change uniquement via /updatepassword.
+    const dataToUpdate = pickFields(
+      req.body,
+      req.auth.role === "admin" ? ADMIN_FIELDS : USER_FIELDS,
+    );
 
     /* Mettre à jour l'utilisateur avec les données fournies dans le corps de la requête */
     const userUpdated = await ModelUsers.findByIdAndUpdate(
       req.params.id,
       { $set: dataToUpdate },
       { returnDocument: 'after' },
-      /*{ $set: req.body } est l'objet qui contient les nouvelles valeurs pour les champs que vous voulez mettre à jour.
-        req.body contient les données envoyées par le client dans la requête HTTP.
+      /*{ $set: dataToUpdate } est l'objet qui contient les nouvelles valeurs pour les champs que vous voulez mettre à jour.
+        dataToUpdate contient les champs autorisés parmi ceux envoyés par le client.
         $set est un opérateur de mise à jour MongoDB qui remplace la valeur d'un champ par la nouvelle valeur spécifiée.
       { new: true } est une option qui, lorsqu'elle est définie sur true, renvoie le document modifié plutôt que le document original.*/
     ); /* Envoyer une réponse avec un message indiquant que l'utilisateur a été mis à jour avec les données mises à jour de l'utilisateur */

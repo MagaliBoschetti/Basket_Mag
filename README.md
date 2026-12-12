@@ -35,7 +35,7 @@ Blog full-stack consacré au basket NBA : articles, fiches des 30 franchises, gl
 
 ## Installation en local
 
-Prérequis : Node.js 20 ou plus, et MongoDB (en local ou un cluster gratuit MongoDB Atlas).
+Prérequis : Node.js 22.12 ou plus (version 24 LTS conseillée), et MongoDB (en local ou un cluster gratuit MongoDB Atlas).
 
 ```bash
 # 1. API

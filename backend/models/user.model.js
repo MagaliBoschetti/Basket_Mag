@@ -60,7 +60,17 @@ const userSchema = mongoose.Schema(
         }
     }, 
     { 
-        timestamps: true // Génère automatiquement 'createdAt' ET 'updatedAt'
+        timestamps: true, // Génère automatiquement 'createdAt' ET 'updatedAt'
+        // Retire les champs sensibles de toutes les réponses JSON de l'API
+        toJSON: {
+            transform: (doc, ret) => {
+                delete ret.password;
+                delete ret.verificationToken;
+                delete ret.resetToken;
+                delete ret.resetTokenExpire;
+                return ret;
+            }
+        }
     }
 );
 

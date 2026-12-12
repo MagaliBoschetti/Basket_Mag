@@ -12,7 +12,7 @@ const transporter = nodemailer.createTransport({
 const sendMail = async (to, subject, html) => {
     try {
         await transporter.sendMail({
-            from: ' "NBA Mag" <no-reply@nbamag.com>',
+            from: '"Basket Mag" <no-reply@basket-mag.demo>',
             to,
             subject,
             html,

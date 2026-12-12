@@ -31,7 +31,11 @@ const PostFranchise = () => {
   const handleSubmit = async (event) => {
     event.preventDefault();
     try {
-      await axios.post(URL.POST_FRANCHISE, franchise);
+      await axios.post(URL.POST_FRANCHISE, franchise, {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("access_token")}`,
+        },
+      });
 
       // RETOUR EN HAUT DE PAGE APRES LA CREATION
       window.scroll(0, 0);
