@@ -8,7 +8,7 @@ const URL = {
   UPDATE_ARTICLE: `${BASE_URL}/articles/update`,
   DELETE_ARTICLE: `${BASE_URL}/articles/delete`,
 
-  POST_USER: `${BASE_URL}/users/register`,
+  POST_USER: `${BASE_URL}/users/add`,
   GET_USERS: `${BASE_URL}/users/all`,
   GET_BY_ID_USER: `${BASE_URL}/users/get`,
   UPDATE_USER: `${BASE_URL}/users/update`,

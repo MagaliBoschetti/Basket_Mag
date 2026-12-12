@@ -19,7 +19,7 @@ const Dashboard = () => {
       axios.get(URL.GET_USERS, { headers: authHeaders }),
       axios.get(URL.GET_ARTICLES),
       axios.get(URL.GET_FRANCHISES),
-      axios.get(URL.GET_COMMENTS),
+      axios.get(URL.GET_COMMENTS, { headers: authHeaders }),
       axios.get(URL.GET_GLOSSARY)
     ]);
 

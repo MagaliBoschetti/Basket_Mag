@@ -11,7 +11,11 @@ const DeleteArticle = ({ articleId, articleTitle, onDelete, onClose }) => {
   const handleConfirmDelete = async () => {
     setLoading(true);
     try {
-      await axios.delete(`${URL.DELETE_ARTICLE}/${articleId}`);
+      await axios.delete(`${URL.DELETE_ARTICLE}/${articleId}`, {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("access_token")}`,
+        },
+      });
       setSuccessPopup(true);
       // Appeler la fonction callback pour rafraîchir la liste
       if (onDelete) {

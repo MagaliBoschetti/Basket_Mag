@@ -83,7 +83,11 @@ const UpdateArticle = () => {
   const handleSubmit = async (event) => {
     event.preventDefault();
     try {
-      await axios.put(`${URL.UPDATE_ARTICLE}/${id}`, article);
+      await axios.put(`${URL.UPDATE_ARTICLE}/${id}`, article, {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("access_token")}`,
+        },
+      });
 
       // RETOUR EN HAUT DE PAGE APRES LA MISE A JOUR
       window.scroll(0, 0);

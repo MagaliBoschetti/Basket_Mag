@@ -71,7 +71,7 @@ cron.schedule("0 9 * * 1", async () => {
     // Contenu global du mail HTML
     const finalEmailHtml = `
             <div style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #333; padding: 20px; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px;">
-                <h1 style="color: #1D428A; text-align: center; font-size: 24px; margin-bottom: 5px;">🏀 Toute l'actualité de NBA Mag</h1>
+                <h1 style="color: #1D428A; text-align: center; font-size: 24px; margin-bottom: 5px;">🏀 Toute l'actualité de Basket Mag</h1>
                 <p style="text-align: center; color: #718096; font-size: 14px; margin-bottom: 25px;">Retrouvez le condensé des derniers articles mis en ligne récemment.</p>
                 <hr style="border: 0; border-top: 1px solid #e2e8f0; margin-bottom: 25px;" />
                 
@@ -89,8 +89,8 @@ cron.schedule("0 9 * * 1", async () => {
 
     // Archivage de l'historique de la newsletter globale (modèle newsletter.model.js)
     const savedNewsletter = await ModelNewsletter.create({
-      email: "newsletter-hebdo@votreplateforme.com",
-      title: `Toute l'actualité de NBA Mag 🏀 - ${new Date().toLocaleDateString("fr-FR")}`,
+      email: "newsletter-hebdo@basket-mag.demo",
+      title: `Toute l'actualité de Basket Mag 🏀 - ${new Date().toLocaleDateString("fr-FR")}`,
       content: finalEmailHtml,
     });
 
@@ -98,9 +98,9 @@ cron.schedule("0 9 * * 1", async () => {
     for (const user of subscribers) {
       try {
         await transporter.sendMail({
-          from: '"NBA Mag 🏀" <newsletter@votreplateforme.com>',
+          from: '"Basket Mag 🏀" <newsletter@basket-mag.demo>',
           to: user.email,
-          subject: "🏀 Toute l'actualité de NBA Mag !",
+          subject: "🏀 Toute l'actualité de Basket Mag !",
           html: finalEmailHtml,
         });
 

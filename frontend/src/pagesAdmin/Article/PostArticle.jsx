@@ -23,6 +23,16 @@ const PostArticle = () => {
   // STATE POP-UP
   const [popup, setPopup] = useState(false);
 
+  // STATE MESSAGE D'ERREUR
+  const [error, setError] = useState("");
+
+  // RETOUR AUTOMATIQUE A LA LISTE DES ARTICLES APRES LA PUBLICATION
+  useEffect(() => {
+    if (!popup) return;
+    const timer = setTimeout(() => navigate("/dashboard/articles"), 2000);
+    return () => clearTimeout(timer);
+  }, [popup, navigate]);
+
   // CHARGEMENT DES FRANCHISES
   useEffect(() => {
     const fetchFranchises = async () => {
@@ -58,8 +68,13 @@ const PostArticle = () => {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    setError("");
     try {
-      await axios.post(URL.POST_ARTICLE, article);
+      await axios.post(URL.POST_ARTICLE, article, {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("access_token")}`,
+        },
+      });
 
       // RETOUR EN HAUT DE PAGE APRES LA CREATION
       window.scroll(0, 0);
@@ -75,8 +90,17 @@ const PostArticle = () => {
 
       // AFFCHAGE POP-UP
       setPopup(true);
-    } catch (error) {
-      console.log(error.message);
+    } catch (err) {
+      const status = err.response?.status;
+      const data = err.response?.data;
+      if (!err.response) {
+        setError("L'API ne répond pas. Vérifiez qu'elle est bien démarrée.");
+      } else if (status === 401 || status === 403) {
+        setError("Votre session a expiré. Déconnectez-vous puis reconnectez-vous.");
+      } else {
+        const details = typeof data === "string" ? data : data?.error?.message;
+        setError(`L'article n'a pas pu être publié. ${details || err.message}`);
+      }
     }
   };
 
@@ -95,6 +119,7 @@ const PostArticle = () => {
                 placeholder={field.placeholder}
                 onChange={handleChange}
                 value={article[field.name]}
+                required
               />
             ) : (
               <input
@@ -105,6 +130,7 @@ const PostArticle = () => {
                 type={field.type}
                 onChange={handleChange}
                 value={article[field.name]}
+                required
               />
             )}
           </div>
@@ -134,6 +160,12 @@ const PostArticle = () => {
         </div>
 
 
+        {error && (
+          <p role="alert" style={{ color: "red" }}>
+            {error}
+          </p>
+        )}
+
         <button type="submit" className={Styles.buttonForm}>
           Publier l'article
         </button>
@@ -141,7 +173,7 @@ const PostArticle = () => {
 
       {/* POP-UP CREATION */}
       {popup && (
-        <div className={Styles.popupOverlay} onClick={() => setPopup(false)}>
+        <div className={Styles.popupOverlay} onClick={() => navigate("/dashboard/articles")}>
           <div
             className={Styles.popupContent}
             onClick={(e) => e.stopPropagation()}

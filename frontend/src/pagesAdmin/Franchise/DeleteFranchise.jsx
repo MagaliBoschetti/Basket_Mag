@@ -11,7 +11,11 @@ const DeleteFranchise = ({ franchiseId, franchiseName, onDelete, onClose }) => {
   const handleConfirmDelete = async () => {
     setLoading(true);
     try {
-      await axios.delete(`${URL.DELETE_FRANCHISE}/${franchiseId}`);
+      await axios.delete(`${URL.DELETE_FRANCHISE}/${franchiseId}`, {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("access_token")}`,
+        },
+      });
       setSuccessPopup(true);
       // Appeler la fonction callback pour rafraîchir la liste
       if (onDelete) {

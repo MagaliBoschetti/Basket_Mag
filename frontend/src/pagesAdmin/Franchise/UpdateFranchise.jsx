@@ -52,7 +52,11 @@ const UpdateFranchise = () => {
   const handleSubmit = async (event) => {
     event.preventDefault();
     try {
-      await axios.put(`${URL.UPDATE_FRANCHISE}/${id}`, franchise);
+      await axios.put(`${URL.UPDATE_FRANCHISE}/${id}`, franchise, {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("access_token")}`,
+        },
+      });
 
       // RETOUR EN HAUT DE PAGE APRES LA MISE A JOUR
       window.scroll(0, 0);

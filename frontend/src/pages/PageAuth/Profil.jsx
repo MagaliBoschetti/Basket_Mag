@@ -50,6 +50,10 @@ const Profil = () => {
         await axios.post(`${BASE_URL}/users/updatepassword`, {
           userId: userIdForAdmin,
           newPassword: newPassword,
+        }, {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("access_token")}`,
+          },
         });
 
         setNewPassword("");
