@@ -110,7 +110,7 @@ const Details_Franchise = () => {
 </section>
 
       {/* SECTION DU BAS : Contenu principal, palmares & Actualités */}
-      <div className="row g-5">
+      <div className="row gy-5 gx-4 gx-lg-5">
         <main className="col-12 col-lg-9">
           <h1 className="display-4 text-uppercase mb-4 fw-black">
             {franchiseData.franchiseName}

@@ -12,7 +12,9 @@
 .tableNba {
   border: 2px solid black !important;
   border-collapse: collapse !important;
-  width: 100%; /* Assure que le tableau ne dépasse pas sur mobile */
+  width: 100%;
+  table-layout: fixed; /* Les colonnes se partagent la largeur de l'écran : pas de défilement horizontal */
+  font-size: 13px;
 }
 
 /* Les couleurs sont posées sur les cellules, car Bootstrap leur donne déjà un fond blanc */
@@ -25,16 +27,22 @@
 .tableNba td {
   text-align: center;
   border: 1px solid black !important;
-  padding: 10px;
+  padding: 8px 5px;
+  overflow-wrap: break-word;
 }
 
 .tableNba tbody tr:nth-of-type(even) > * {
   background-color: #e1cbf2 !important;
 }
 
-/* Mobile-first : Largeur de colonne fixe uniquement sur écrans larges */
+/* Tablettes et ordinateurs : texte et marges plus grands */
 @media (min-width: 768px) {
-  .tableNba th {
-    width: 33%; /* Applique 33% de largeur sur tablettes et ordinateurs */
+  .tableNba {
+    font-size: 1rem;
+  }
+
+  .tableNba th,
+  .tableNba td {
+    padding: 10px;
   }
 }

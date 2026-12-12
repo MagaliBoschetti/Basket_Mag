@@ -154,6 +154,27 @@
 }
 
 
+/* TRÈS PETITS ÉCRANS : on resserre pour que le menu ne dépasse pas */
+@media (max-width: 359px) {
+  .headerContainer {
+    gap: 4px;
+  }
+
+  .authWrapper {
+    gap: 4px;
+    margin-right: 0;
+  }
+
+  .authLink, .authActive {
+    font-size: 0.58rem;
+    padding: 4px;
+  }
+
+  .burgerBtn {
+    padding: 4px;
+  }
+}
+
 /* TABLETTE (Bootstrap md: 768px) */
 @media (min-width: 768px) {
   .logo {

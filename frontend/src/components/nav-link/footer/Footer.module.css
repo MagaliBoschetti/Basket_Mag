@@ -8,12 +8,12 @@
     padding: 20px 0;
 }
 
-/* STRUCTURE : Grid par défaut pour aligner Logo et Contenu */
+/* STRUCTURE : Logo au-dessus du contenu sur mobile, côte à côte dès la tablette */
 .footerContainer {
-    display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    column-gap: 15px;
+    gap: 15px;
     width: 100%;
 }
 
@@ -30,6 +30,7 @@
 
 /* ================= CONTENU ================= */
 .content {
+    width: 100%;
     min-width: 0;
     display: flex;
     flex-direction: column;
@@ -43,14 +44,12 @@
     padding: 0;
     display: flex;
     justify-content: center;
-    gap: 10px;
+    gap: 4px 20px;
     width: 100%;
-    flex-wrap: nowrap;
+    flex-wrap: wrap; /* Les liens passent à la ligne au lieu de se chevaucher */
 }
 
 .topLinks li {
-    flex: 1;
-    max-width: 95px;
     text-align: center;
 }
 
@@ -58,7 +57,8 @@
     display: block;
     color: #fff;
     text-decoration: none;
-    font-size: 9.5px;
+    padding: 8px 0; /* Zone de clic confortable au doigt */
+    font-size: 12px;
     font-weight: 600;
     text-transform: uppercase;
     line-height: 1.2;
@@ -75,28 +75,14 @@
 .divider {
     width: 100%;
     height: 1px;
-    margin: 6px 0;
+    margin: 10px 0;
     background-color: #fff;
 }
 
 /* ================= COPYRIGHT ================= */
 .bottomText {
-    font-size: 10.5px;
+    font-size: 12px;
     text-align: center;
-    white-space: nowrap;
-}
-
-/* ============================================ */
-/* ============ TABLETTE (SM >= 576px) ======== */
-/* ============================================ */
-@media (min-width: 576px) {
-    .logoContainer {
-        width: 100px;
-    }
-    
-    .topLinks a {
-        font-size: 11px;
-    }
 }
 
 /* ============================================ */
@@ -104,6 +90,8 @@
 /* ============================================ */
 @media (min-width: 768px) {
     .footerContainer {
+        display: grid;
+        grid-template-columns: max-content minmax(0, 1fr);
         column-gap: 20px;
     }
 
@@ -114,19 +102,23 @@
     .topLinks ul {
         gap: 14px;
         max-width: 560px;
+        flex-wrap: nowrap;
     }
 
     .topLinks li {
+        flex: 1;
         max-width: 105px;
     }
 
     .topLinks a {
+        padding: 0;
         font-size: 12px;
         line-height: 1.15;
     }
 
     .divider {
         max-width: 560px;
+        margin: 6px 0;
     }
 
     .bottomText {
